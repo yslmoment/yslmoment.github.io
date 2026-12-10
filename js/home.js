@@ -60,3 +60,28 @@
     desktop.addListener(resetMenu);
   }
 })();
+
+(function () {
+  var awards = document.getElementById('awards');
+  var dialog = document.getElementById('award-photo-dialog');
+  if (!awards || !dialog || typeof dialog.showModal !== 'function') return;
+
+  var image = document.createElement('img');
+  dialog.querySelector('.award-photo-dialog-content').appendChild(image);
+
+  awards.querySelectorAll('.award-photo').forEach(function (photo) {
+    photo.setAttribute('aria-haspopup', 'dialog');
+    photo.addEventListener('click', function (event) {
+      event.preventDefault();
+      image.src = photo.href;
+      image.alt = photo.querySelector('img').alt;
+      dialog.setAttribute('aria-label', document.documentElement.lang === 'ko' ? '수상 사진' : 'Award photo');
+      photo.focus({ preventScroll: true });
+      dialog.showModal();
+    });
+  });
+
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) dialog.close();
+  });
+})();

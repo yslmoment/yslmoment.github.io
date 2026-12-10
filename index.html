@@ -15,7 +15,7 @@
     })();
   </script>
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/home.css?v=20261210-award-photos" />
+  <link rel="stylesheet" href="css/home.css?v=20261210-award-popup" />
 </head>
 <body class="home">
   <a class="skip-link" href="#main-content"><span class="ko">본문으로 건너뛰기</span><span class="en">Skip to content</span></a>
@@ -421,13 +421,13 @@
           <div class="entry-role ko">동국대학교 첨단융합대학 · 논문 및 학술대회 실적을 인정받아 수상. 상금 50만 원.</div>
           <div class="entry-role en">College of Advanced Convergence Engineering, Dongguk University · Recognized for research publications and conference contributions, with a KRW 500,000 prize.</div>
           <div class="award-photos">
-            <a class="award-photo award-photo-portrait" href="images/awards/student-research-award-ceremony.jpg" target="_blank" rel="noopener">
+            <a class="award-photo award-photo-portrait" href="images/awards/student-research-award-ceremony.jpg">
               <img src="images/awards/student-research-award-ceremony.jpg" alt="Recipients holding their certificates at the Dongguk University Student Research Excellence Awards" width="1200" height="1600" loading="lazy" decoding="async" />
-              <span class="award-photo-caption"><span class="ko">시상식 사진</span><span class="en">Ceremony photo</span> <span aria-hidden="true">↗</span></span>
+              <span class="award-photo-caption"><span class="ko">시상식 사진</span><span class="en">Ceremony photo</span></span>
             </a>
-            <a class="award-photo award-photo-document" href="images/awards/student-research-award-certificate.jpg" target="_blank" rel="noopener">
+            <a class="award-photo award-photo-document" href="images/awards/student-research-award-certificate.jpg">
               <img src="images/awards/student-research-award-certificate.jpg" alt="Student Research Excellence Award certificate and KRW 500,000 prize on December 9, 2026" width="2200" height="1489" loading="lazy" decoding="async" />
-              <span class="award-photo-caption"><span class="ko">상장 보기</span><span class="en">View certificate</span> <span aria-hidden="true">↗</span></span>
+              <span class="award-photo-caption"><span class="ko">상장 보기</span><span class="en">View certificate</span></span>
             </a>
           </div>
         </div>
@@ -439,13 +439,13 @@
           <div class="entry-role ko">서울미래인재재단 · AI 분야 석사과정 연구 지원, 총 2,000만 원.</div>
           <div class="entry-role en">Seoul Future Foundation · Graduate research support in AI, with a total award of KRW 20 million.</div>
           <div class="award-photos">
-            <a class="award-photo" href="images/awards/ai-seoul-tech-ceremony.jpg" target="_blank" rel="noopener">
+            <a class="award-photo" href="images/awards/ai-seoul-tech-ceremony.jpg">
               <img src="images/awards/ai-seoul-tech-ceremony.jpg" alt="AI Seoul Tech Research Scholarship recipients at the Seoul Future Foundation ceremony" width="1600" height="900" loading="lazy" decoding="async" />
-              <span class="award-photo-caption"><span class="ko">증서 수여식 사진</span><span class="en">Ceremony photo</span> <span aria-hidden="true">↗</span></span>
+              <span class="award-photo-caption"><span class="ko">증서 수여식 사진</span><span class="en">Ceremony photo</span></span>
             </a>
-            <a class="award-photo award-photo-document" href="images/awards/ai-seoul-tech-certificate.jpg" target="_blank" rel="noopener">
+            <a class="award-photo award-photo-document" href="images/awards/ai-seoul-tech-certificate.jpg">
               <img src="images/awards/ai-seoul-tech-certificate.jpg" alt="AI Seoul Tech research support certificate issued by the Seoul Future Foundation" width="1350" height="1800" loading="lazy" decoding="async" />
-              <span class="award-photo-caption"><span class="ko">증서 보기</span><span class="en">View certificate</span> <span aria-hidden="true">↗</span></span>
+              <span class="award-photo-caption"><span class="ko">증서 보기</span><span class="en">View certificate</span></span>
             </a>
           </div>
         </div>
@@ -463,13 +463,13 @@
             KRW 1 million cash prize. Contributed infrastructure setup and frontend development.
           </div>
           <div class="award-photos">
-            <a class="award-photo" href="images/awards/iconicthon-2024-ceremony.jpg" target="_blank" rel="noopener">
+            <a class="award-photo" href="images/awards/iconicthon-2024-ceremony.jpg">
               <img src="images/awards/iconicthon-2024-ceremony.jpg" alt="Team Farmer holding the ICONICTHON 2024 Grand Prize placard" width="1440" height="1080" loading="lazy" decoding="async" />
-              <span class="award-photo-caption"><span class="ko">수상팀 사진</span><span class="en">Team photo</span> <span aria-hidden="true">↗</span></span>
+              <span class="award-photo-caption"><span class="ko">수상팀 사진</span><span class="en">Team photo</span></span>
             </a>
-            <a class="award-photo award-photo-document" href="images/awards/iconicthon-2024-grand-prize.jpg" target="_blank" rel="noopener">
+            <a class="award-photo award-photo-document" href="images/awards/iconicthon-2024-grand-prize.jpg">
               <img src="images/awards/iconicthon-2024-grand-prize.jpg" alt="ICONICTHON 2024 Grand Prize certificate, awarded to team Farmer at Dongguk University on November 15, 2024" width="1040" height="695" loading="lazy" decoding="async" />
-              <span class="award-photo-caption"><span class="ko">상장 보기</span><span class="en">View certificate</span> <span aria-hidden="true">↗</span></span>
+              <span class="award-photo-caption"><span class="ko">상장 보기</span><span class="en">View certificate</span></span>
             </a>
           </div>
         </div>
@@ -550,7 +550,17 @@
     </footer>
   </main>
 
+  <dialog id="award-photo-dialog" class="award-photo-dialog" aria-label="Award photo">
+    <div class="award-photo-dialog-content">
+      <form method="dialog">
+        <button class="award-photo-close" type="submit" autofocus>
+          <span class="ko">닫기</span><span class="en">Close</span><span aria-hidden="true">×</span>
+        </button>
+      </form>
+    </div>
+  </dialog>
+
   <script src="js/i18n.js"></script>
-  <script src="js/home.js"></script>
+  <script src="js/home.js?v=20261210-award-popup"></script>
 </body>
 </html>
