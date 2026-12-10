@@ -87,54 +87,19 @@
 })();
 
 (function () {
-  var source = document.querySelector('#news > .news');
+  var recent = document.querySelector('#news > .news-timeline');
   var more = document.querySelector('#news > .news-more');
-  if (!source || !more) return;
+  if (!recent || !more) return;
 
-  var recent = document.createElement('div');
-  recent.className = 'news-timeline';
   var older = document.getElementById('news-archive');
   var toggle = more.querySelector('.news-toggle');
   var counts = { ko: 0, en: 0 };
 
-  function appendToQuarter(timeline, entry) {
-    var time = entry.querySelector('time');
-    var date = time && /^(\d{4})-(0[1-9]|1[0-2])(?:-\d{2})?$/.exec(time.dateTime);
-    var quarter = date && Math.ceil(Number(date[2]) / 3);
-    var period = date ? date[1] + '-Q' + quarter : 'other';
-    var group = timeline.querySelector('[data-period="' + period + '"]');
-
-    if (!group) {
-      group = document.createElement('div');
-      group.className = 'news-quarter';
-      group.dataset.period = period;
-
-      var heading = document.createElement('h3');
-      var korean = document.createElement('span');
-      var english = document.createElement('span');
-      korean.className = 'ko';
-      english.className = 'en';
-      korean.textContent = date ? date[1] + '년 ' + quarter + '분기' : '기타 소식';
-      english.textContent = date ? date[1] + ' Q' + quarter : 'Other news';
-      heading.append(korean, english);
-
-      var list = document.createElement('ol');
-      list.className = 'news';
-      list.setAttribute('role', 'list');
-      group.append(heading, list);
-      timeline.appendChild(group);
-    }
-
-    if (time) time.textContent = time.textContent.replace(/^\[(.*)\]$/, '$1');
-    group.querySelector('.news').appendChild(entry);
-  }
-
-  Array.from(source.children).forEach(function (entry) {
+  Array.from(recent.children).forEach(function (entry) {
     var lang = entry.classList.contains('ko') ? 'ko' : 'en';
     counts[lang] += 1;
-    appendToQuarter(counts[lang] > 5 ? older : recent, entry);
+    if (counts[lang] > 5) older.appendChild(entry);
   });
-  source.replaceWith(recent);
   more.hidden = older.children.length === 0;
 
   toggle.addEventListener('click', function () {
@@ -143,13 +108,12 @@
     toggle.setAttribute('aria-expanded', String(expanded));
 
     if (expanded) {
-      // The control moves below the archive, so keyboard reading starts at its first heading.
-      var firstHeading = Array.from(older.querySelectorAll('h3')).find(function (heading) {
-        return heading.getClientRects().length > 0;
-      });
-      if (firstHeading) {
-        firstHeading.tabIndex = -1;
-        firstHeading.focus({ preventScroll: true });
+      // Start keyboard reading at the first newly revealed entry.
+      var currentLang = document.documentElement.lang === 'ko' ? 'ko' : 'en';
+      var firstEntry = older.querySelector('li.' + currentLang);
+      if (firstEntry) {
+        firstEntry.tabIndex = -1;
+        firstEntry.focus({ preventScroll: true });
       }
     } else {
       toggle.focus({ preventScroll: true });
