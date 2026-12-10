@@ -300,21 +300,38 @@
 .home .project-entry .entry-date small { font-size: 10px; line-height: 1.5; }
 .home .project-more { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 500; }
 
-/* Certificates retain the full photo and link to the original for reading. */
-.home .award-certificate {
-  display: block;
-  width: min(100%, 240px);
+/* Ceremony photos share a frame size with uncropped certificates. */
+.home .award-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 480px;
   margin-top: 16px;
+}
+.home .award-photo {
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line);
   border-radius: 7px;
   color: var(--muted);
   background: #fff;
   transition: border-color 150ms ease;
 }
-.home .award-certificate:hover { border-color: #9bb8dd; text-decoration: none; }
-.home .award-certificate img { display: block; width: 100%; height: auto; border-radius: 6px 6px 0 0; }
-.home .award-certificate-caption {
+.home .award-photo:hover { border-color: #9bb8dd; text-decoration: none; }
+.home .award-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 6px 6px 0 0;
+  background: #edf1f6;
+}
+.home .award-photo-portrait img { object-position: center 80%; }
+.home .award-photo-document img { object-fit: contain; }
+.home .award-photo-caption {
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
   gap: 4px;
@@ -323,6 +340,7 @@
   border-top: 1px solid var(--line);
   font-size: 11px;
   line-height: 1.4;
+  text-align: center;
 }
 
 .home .background-grid {
