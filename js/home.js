@@ -93,7 +93,8 @@
 
   var recent = document.createElement('div');
   recent.className = 'news-timeline';
-  var older = more.querySelector('.news-timeline');
+  var older = document.getElementById('news-archive');
+  var toggle = more.querySelector('.news-toggle');
   var counts = { ko: 0, en: 0 };
 
   function appendToQuarter(timeline, entry) {
@@ -135,4 +136,24 @@
   });
   source.replaceWith(recent);
   more.hidden = older.children.length === 0;
+
+  toggle.addEventListener('click', function () {
+    var expanded = older.hidden;
+    older.hidden = !expanded;
+    toggle.setAttribute('aria-expanded', String(expanded));
+
+    if (expanded) {
+      // The control moves below the archive, so keyboard reading starts at its first heading.
+      var firstHeading = Array.from(older.querySelectorAll('h3')).find(function (heading) {
+        return heading.getClientRects().length > 0;
+      });
+      if (firstHeading) {
+        firstHeading.tabIndex = -1;
+        firstHeading.focus({ preventScroll: true });
+      }
+    } else {
+      toggle.focus({ preventScroll: true });
+      toggle.scrollIntoView({ block: 'nearest' });
+    }
+  });
 })();
