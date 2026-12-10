@@ -206,7 +206,45 @@
 }
 .home .news-body { display: inline; min-width: 0; }
 .home .news em { font-style: normal; }
-.home .news-more { margin-top: 10px; }
+.home .news-quarter + .news-quarter { margin-top: 18px; }
+.home .news-quarter h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+}
+.home .news-quarter h3::after {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  content: "";
+}
+.home .news-quarter .news { padding-left: 0; list-style: none; }
+.home .news-quarter .news li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  padding: 5px 0 7px 16px;
+  border-left: 1px solid #d4e1f0;
+}
+.home .news-quarter .news li::before {
+  position: absolute;
+  top: 13px;
+  left: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--link);
+  content: "";
+}
+.home .news-quarter .news .date { margin: 0; font-variant-numeric: tabular-nums; }
+.home .news-more { margin-top: 14px; }
+html[data-lang="ko"] .home .news-quarter:not(:has(.news > .ko)),
+html[data-lang="en"] .home .news-quarter:not(:has(.news > .en)),
 html[data-lang="ko"] .home .news-more:not(:has(.news > .ko)),
 html[data-lang="en"] .home .news-more:not(:has(.news > .en)) { display: none; }
 .home .news-more summary {
@@ -228,7 +266,7 @@ html[data-lang="en"] .home .news-more:not(:has(.news > .en)) { display: none; }
 .home .news-more[open] summary svg { transform: rotate(180deg); }
 .home .news-more[open] .news-more-expand,
 .home .news-more:not([open]) .news-more-collapse { display: none; }
-.home .news-more > .news { margin-top: 8px; }
+.home .news-more > .news-timeline { margin-top: 16px; }
 
 /* Uniform preview frames; tall figures are cropped only for display. */
 .home .pub {
@@ -509,6 +547,7 @@ html:has(.award-photo-dialog[open]) {
   .home .news { padding-left: 17px; }
   .home .news li { padding: 5px 0 5px 2px; font-size: 12px; }
   .home .news .date { margin-right: 6px; font-size: 11px; }
+  .home .news-quarter .news li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .home .pub { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 22px 0; }
   .home .pub-figure { max-width: 360px; justify-self: start; }
   .home .pub-title { font-size: 15px; }

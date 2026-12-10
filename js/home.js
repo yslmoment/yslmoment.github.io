@@ -87,16 +87,52 @@
 })();
 
 (function () {
-  var recent = document.querySelector('#news > .news');
+  var source = document.querySelector('#news > .news');
   var more = document.querySelector('#news > .news-more');
-  if (!recent || !more) return;
+  if (!source || !more) return;
 
-  var older = more.querySelector('.news');
+  var recent = document.createElement('div');
+  recent.className = 'news-timeline';
+  var older = more.querySelector('.news-timeline');
   var counts = { ko: 0, en: 0 };
-  Array.from(recent.children).forEach(function (entry) {
+
+  function appendToQuarter(timeline, entry) {
+    var time = entry.querySelector('time');
+    var date = time && /^(\d{4})-(0[1-9]|1[0-2])(?:-\d{2})?$/.exec(time.dateTime);
+    var quarter = date && Math.ceil(Number(date[2]) / 3);
+    var period = date ? date[1] + '-Q' + quarter : 'other';
+    var group = timeline.querySelector('[data-period="' + period + '"]');
+
+    if (!group) {
+      group = document.createElement('div');
+      group.className = 'news-quarter';
+      group.dataset.period = period;
+
+      var heading = document.createElement('h3');
+      var korean = document.createElement('span');
+      var english = document.createElement('span');
+      korean.className = 'ko';
+      english.className = 'en';
+      korean.textContent = date ? date[1] + '년 ' + quarter + '분기' : '기타 소식';
+      english.textContent = date ? date[1] + ' Q' + quarter : 'Other news';
+      heading.append(korean, english);
+
+      var list = document.createElement('ol');
+      list.className = 'news';
+      list.setAttribute('role', 'list');
+      group.append(heading, list);
+      timeline.appendChild(group);
+    }
+
+    if (time) time.textContent = time.textContent.replace(/^\[(.*)\]$/, '$1');
+    group.querySelector('.news').appendChild(entry);
+  }
+
+  Array.from(source.children).forEach(function (entry) {
     var lang = entry.classList.contains('ko') ? 'ko' : 'en';
     counts[lang] += 1;
-    if (counts[lang] > 5) older.appendChild(entry);
+    appendToQuarter(counts[lang] > 5 ? older : recent, entry);
   });
+  source.replaceWith(recent);
   more.hidden = older.children.length === 0;
 })();
