@@ -85,3 +85,18 @@
     if (event.target === dialog) dialog.close();
   });
 })();
+
+(function () {
+  var recent = document.querySelector('#news > .news');
+  var more = document.querySelector('#news > .news-more');
+  if (!recent || !more) return;
+
+  var older = more.querySelector('.news');
+  var counts = { ko: 0, en: 0 };
+  Array.from(recent.children).forEach(function (entry) {
+    var lang = entry.classList.contains('ko') ? 'ko' : 'en';
+    counts[lang] += 1;
+    if (counts[lang] > 5) older.appendChild(entry);
+  });
+  more.hidden = older.children.length === 0;
+})();
