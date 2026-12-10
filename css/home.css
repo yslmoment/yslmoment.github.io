@@ -6,8 +6,7 @@
   --link: #215fb4;
   --tag-bg: #f0f5fc;
   --tag-text: #315d94;
-  --section-fill: #fcfcfc;
-  --section-gutter: 24px;
+  --section-space: 28px;
   --home-width: 1064px;
   color: var(--text);
   line-height: 1.7;
@@ -149,27 +148,29 @@
 .home .socials a { padding: 3px 0; font-weight: 600; }
 .home .socials a > span { margin-left: 2px; font-size: 11px; }
 
-/* Shared section surface and spacing. */
+/* Thin rules separate sections on the page background. */
 .home section {
-  margin: 0 0 24px;
-  padding: 30px var(--section-gutter);
+  margin: 0;
+  padding: 0;
   border: 0;
-  background: var(--section-fill);
-  border-radius: 12px;
+  background: transparent;
+  border-radius: 0;
 }
-.home main > section { margin-inline: calc(-1 * var(--section-gutter)); }
+.home main > :is(section, .background-grid) + :is(section, .background-grid) {
+  margin-top: var(--section-space);
+  padding-top: var(--section-space);
+  border-top: 1px solid var(--line);
+}
 .home h2 {
   margin: 0 0 17px;
-  padding: 0 0 11px;
-  border-bottom: 1px solid var(--line);
+  padding: 0;
+  border: 0;
   font-size: 20px;
   font-weight: 650;
   letter-spacing: -0.025em;
 }
 .home .intro-section h2 {
   margin: 0 0 18px;
-  padding: 0;
-  border: 0;
   font-size: 26px;
   font-weight: 520;
   letter-spacing: -0.035em;
@@ -419,7 +420,7 @@ html:has(.award-photo-dialog[open]) {
   border: 1px solid var(--line);
   border-radius: 6px;
   color: inherit;
-  background: var(--section-fill);
+  background: #fcfcfc;
   font: inherit;
   font-size: 13px;
   cursor: pointer;
@@ -439,12 +440,13 @@ html:has(.award-photo-dialog[open]) {
 .home .background-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 20px;
-  margin: 0 calc(-1 * var(--section-gutter)) 24px;
 }
-.home .background-grid > section { margin: 0; }
+.home .background-grid > section { padding-right: 24px; }
+.home .background-grid > section + section {
+  padding: 0 0 0 24px;
+  border-left: 1px solid var(--line);
+}
 .home .background-grid .entry { grid-template-columns: 1fr; gap: 4px; padding: 12px 0; }
-.home .contact-section { margin-bottom: 0; }
 .home .contact-section > p { font-size: 13px; }
 .home .contact-section > p > span[style] { font-size: 11px !important; }
 .home .contact-socials { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 16px; }
@@ -488,7 +490,6 @@ html:has(.award-photo-dialog[open]) {
 }
 
 @media (max-width: 760px) {
-  .home { --section-gutter: 16px; }
   .home [id] { scroll-margin-top: 88px; }
   .home .home-layout { padding: 0 24px 24px; }
   .home .nav-inner { min-height: 62px; padding: 10px 24px; flex-wrap: wrap; gap: 0; }
@@ -509,7 +510,7 @@ html:has(.award-photo-dialog[open]) {
 }
 
 @media (max-width: 600px) {
-  .home { --section-gutter: 12px; }
+  .home { --section-space: 22px; }
   .home .home-layout { padding-right: 20px; padding-left: 20px; }
   .home .nav-inner { padding-right: 20px; padding-left: 20px; }
   .home .nav-actions { gap: 7px; }
@@ -522,7 +523,6 @@ html:has(.award-photo-dialog[open]) {
   .home h1 .kr { display: block; font-size: 16px; margin: 7px 0 0; }
   .home .affil { font-size: 12px; margin-bottom: 14px; }
   .home .socials { gap: 8px 17px; font-size: 12px; }
-  .home section { margin-bottom: 20px; padding-block: 24px; border-radius: 10px; }
   .home h2 { font-size: 19px; margin-bottom: 14px; }
   .home .intro-section h2 { margin-bottom: 16px; font-size: 23px; }
   .home .about-copy { font-size: 13px; line-height: 1.85; }
@@ -543,8 +543,13 @@ html:has(.award-photo-dialog[open]) {
   .home .project-thumb { width: min(100%, 360px); }
   .home .project-entry .entry-date small { display: inline; margin-left: 7px; }
   .home .project-entry .proj-link { font-size: 14px; }
-  .home .background-grid { grid-template-columns: minmax(0, 1fr); margin-bottom: 20px; }
-  .home .contact-section { margin-bottom: 0; }
+  .home .background-grid { grid-template-columns: minmax(0, 1fr); gap: var(--section-space); }
+  .home .background-grid > section { padding-right: 0; }
+  .home .background-grid > section + section {
+    padding: var(--section-space) 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -553,10 +558,9 @@ html:has(.award-photo-dialog[open]) {
 }
 
 @media print {
+  .home { --section-space: 14px; }
   .home .site-nav, .home .skip-link, .home .menu-toggle { display: none; }
   .home .home-layout { max-width: none; padding: 0; }
   .home .hero { margin-top: 0; }
-  .home main > section, .home .background-grid > section { margin: 0 0 24px; padding: 0; background: transparent; border-radius: 0; }
-  .home .background-grid { margin: 0; }
   .home .pub, .home .entry { break-inside: avoid; }
 }
