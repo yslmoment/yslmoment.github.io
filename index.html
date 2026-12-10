@@ -15,7 +15,7 @@
     })();
   </script>
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/home.css?v=20261210-award-popup" />
+  <link rel="stylesheet" href="css/home.css?v=20261210-profile-sidebar" />
 </head>
 <body class="home">
   <a class="skip-link" href="#main-content"><span class="ko">본문으로 건너뛰기</span><span class="en">Skip to content</span></a>
@@ -42,8 +42,12 @@
       </div>
     </div>
   </nav>
-  <main id="main-content" tabindex="-1">
-    <header id="profile" class="hero">
+  <div class="home-layout" id="profile">
+    <header class="hero">
+      <figure class="hero-portrait">
+        <img class="photo" src="images/profile.png" alt="Yunseok Lee" width="180" height="220" fetchpriority="high" />
+        <figcaption><span class="ko">서울, 대한민국</span><span class="en">Seoul, South Korea</span></figcaption>
+      </figure>
       <div class="hero-copy">
         <p class="eyebrow">AI SAFETY &amp; TRUSTWORTHY AGENTS</p>
         <h1>Yunseok Lee <span class="kr">이윤석</span></h1>
@@ -62,12 +66,9 @@
           <a href="https://scholar.google.com/citations?user=MJWF2YEAAAAJ&amp;hl=ko" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a>
         </p>
       </div>
-      <figure class="hero-portrait">
-        <img class="photo" src="images/profile.png" alt="Yunseok Lee" width="180" height="220" fetchpriority="high" />
-        <figcaption><span class="ko">서울, 대한민국</span><span class="en">Seoul, South Korea</span></figcaption>
-      </figure>
     </header>
 
+  <main id="main-content" tabindex="-1">
     <section id="about" class="intro-section about-section">
       <h2><span class="ko">소개</span><span class="en">About</span></h2>
       <div class="about-copy ko">
@@ -549,6 +550,7 @@
       &copy; 2026 Yunseok Lee 이윤석.
     </footer>
   </main>
+  </div>
 
   <dialog id="award-photo-dialog" class="award-photo-dialog" aria-label="Award photo">
     <div class="award-photo-dialog-content">
