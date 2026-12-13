@@ -3,7 +3,13 @@
 Homepage previews share a 16:10 image frame and a uniform caption footer.
 Wide figures use `object-fit: contain`; the FAGEN poster and golf-swing figure
 use a display-only `object-fit: cover` crop. All source images remain unchanged,
-and preview links open the complete paper, poster, or project page.
+and preview links open the complete paper, poster, project page, or leaderboard.
+
+- `autofactory-bench-preview.jpg`: public preview graphic from the official
+  AutoFactory-Bench site, https://autofactorybench.com/brand/og.jpg.
+  Downloaded unchanged (1200 × 630 pixels); the preview links to the project
+  leaderboard. Associated paper: *AutoFactory-Bench: Safety-Gated Evaluation
+  of Coding Agents for PLC Control*, AI4Factory Workshop at AAAI 2027.
 
 - `plcworld-figure3.png`: Figure 3 (representative executions by suite and
   difficulty) from *PLCWorld: Benchmarking LLM-Generated PLC Programs in
